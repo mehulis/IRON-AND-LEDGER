@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iron & Ledger — Small-Group Strength Studio</title>
+  <meta name="description" content="Small-group strength and conditioning coaching. Logged, tracked, and coached — not guessed at." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+/* =========================================================
+   IRON & LEDGER — design tokens
+   Palette: graphite (dark bg), chalk (light surface),
+   iron (neutral), brass (single accent — used sparingly)
+   ========================================================= */
+:root {
+  --graphite: #1c1d1b;
+  --graphite-soft: #26271f;
+  --chalk: #ece9df;
+  --chalk-dim: #dedad0;
+  --iron: #55564f;
+  --iron-light: #8a8b82;
+  --brass: #d9a62e;
+  --brass-dark: #b5871f;
+  --line: rgba(28, 29, 27, 0.12);
+  --line-oninert: rgba(236, 233, 223, 0.18);
+
+  --font-display: 'Anton', 'Arial Narrow', sans-serif;
+  --font-body: 'Work Sans', -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SFMono-Regular', monospace;
+
+  --max-width: 1160px;
+  --s1: 0.5rem;
+  --s2: 1rem;
+  --s3: 1.75rem;
+  --s4: 3rem;
+  --s5: 5rem;
+  --s6: 7.5rem;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--chalk);
+  color: var(--graphite);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+:focus-visible {
+  outline: 3px solid var(--brass);
+  outline-offset: 2px;
+}
+
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--s3);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass-dark);
+  display: block;
+  margin-bottom: var(--s1);
+}
+
+.section--dark .eyebrow { color: var(--brass); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 2px;
+  border: 2px solid transparent;
+  transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn--solid {
+  background: var(--brass);
+  color: var(--graphite);
+  border-color: var(--brass);
+}
+
+.btn--solid:hover {
+  background: var(--brass-dark);
+  border-color: var(--brass-dark);
+  transform: translateY(-1px);
+}
+
+.btn--outline {
+  border-color: currentColor;
+  color: var(--graphite);
+}
+
+.section--dark .btn--outline,
+.join .btn--outline {
+  color: var(--chalk);
+}
+
+.btn--outline:hover {
+  background: var(--graphite);
+  color: var(--chalk);
+  border-color: var(--graphite);
+}
+
+.section--dark .btn--outline:hover {
+  background: var(--chalk);
+  color: var(--graphite);
+  border-color: var(--chalk);
+}
+
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--chalk);
+  border-bottom: 2px solid var(--graphite);
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--s2);
+  padding-bottom: var(--s2);
+  gap: var(--s3);
+}
+
+.nav__brand {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+}
+
+.nav__brand span {
+  color: var(--brass-dark);
+  margin: 0 0.15em;
+}
+
+.nav__brand--small { font-size: 1.1rem; }
+
+.nav__links {
+  display: flex;
+  gap: var(--s3);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.nav__links a {
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.15s ease;
+}
+
+.nav__links a:hover {
+  border-color: var(--brass);
+}
+
+@media (max-width: 720px) {
+  .nav__links { display: none; }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background: var(--graphite);
+  color: var(--chalk);
+  padding: var(--s5) 0 var(--s5);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: var(--s4);
+  align-items: center;
+}
+
+.hero__title {
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  line-height: 0.92;
+  color: var(--chalk);
+  margin: var(--s2) 0 var(--s3);
+}
+
+.hero__sub {
+  max-width: 46ch;
+  color: var(--iron-light);
+  font-size: 1.05rem;
+  margin-bottom: var(--s3);
+}
+
+.hero__actions {
+  display: flex;
+  gap: var(--s2);
+  flex-wrap: wrap;
+}
+
+.hero__stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.stat-card {
+  border: 1px solid var(--line-oninert);
+  padding: var(--s3);
+  border-left: 4px solid var(--brass);
+}
+
+.stat-card__number {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 2.2rem;
+  font-weight: 500;
+  color: var(--brass);
+}
+
+.stat-card__label {
+  font-size: 0.82rem;
+  color: var(--iron-light);
+}
+
+/* ---------- Sections (shared) ---------- */
+.section {
+  padding: var(--s6) 0;
+}
+
+.section--dark {
+  background: var(--graphite);
+  color: var(--chalk);
+}
+
+.section--muted {
+  background: var(--chalk-dim);
+}
+
+.section__title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: var(--s4);
+  max-width: 20ch;
+}
+
+.section__title--light { color: var(--chalk); }
+
+/* ---------- Programs ---------- */
+.programs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--s3);
+}
+
+.program-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: var(--s3);
+  position: relative;
+}
+
+.program-card__plate {
+  position: absolute;
+  top: var(--s2);
+  right: var(--s2);
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--graphite);
+  color: var(--brass);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--iron);
+}
+
+.program-card h3 {
+  font-size: 1.4rem;
+  margin: var(--s2) 0 0.6rem;
+  max-width: 8ch;
+}
+
+.program-card p {
+  color: var(--iron);
+  font-size: 0.92rem;
+}
+
+/* ---------- Schedule board ---------- */
+.board {
+  border: 1px solid var(--line-oninert);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  overflow-x: auto;
+}
+
+.board__row {
+  display: grid;
+  grid-template-columns: 100px repeat(5, 1fr);
+  border-bottom: 1px solid var(--line-oninert);
+  min-width: 640px;
+}
+
+.board__row:last-child { border-bottom: none; }
+
+.board__row > span {
+  padding: 0.85rem var(--s2);
+  border-right: 1px solid var(--line-oninert);
+}
+
+.board__row > span:last-child { border-right: none; }
+
+.board__row--head {
+  background: var(--graphite-soft);
+  color: var(--brass);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+}
+
+.board__time {
+  color: var(--brass);
+  font-weight: 500;
+}
+
+/* ---------- Coaches ---------- */
+.coaches-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--s3);
+}
+
+.coach-card {
+  text-align: left;
+}
+
+.coach-card__mark {
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  background: var(--graphite);
+  color: var(--brass);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--s2);
+}
+
+.coach-card h3 { font-size: 1.2rem; text-transform: none; }
+
+.coach-card__role {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--brass-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0.3rem 0 0.6rem;
+}
+
+.coach-card p:last-child {
+  color: var(--iron);
+  font-size: 0.92rem;
+}
+
+/* ---------- Quotes ---------- */
+.quotes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--s3);
+}
+
+.quote-card {
+  margin: 0;
+  padding: var(--s3);
+  background: #fff;
+  border-left: 4px solid var(--brass);
+}
+
+.quote-card p {
+  font-size: 1rem;
+  margin-bottom: var(--s2);
+  font-style: italic;
+}
+
+.quote-card cite {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--iron);
+  font-style: normal;
+}
+
+/* ---------- Pricing ---------- */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--s3);
+  align-items: stretch;
+}
+
+.price-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: var(--s4) var(--s3) var(--s3);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.price-card--featured {
+  border: 2px solid var(--graphite);
+  background: var(--chalk-dim);
+}
+
+.price-card__badge {
+  position: absolute;
+  top: -0.9rem;
+  left: var(--s3);
+  background: var(--brass);
+  color: var(--graphite);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.3rem 0.7rem;
+}
+
+.price-card__plates {
+  display: flex;
+  gap: 0.3rem;
+  height: 1.4rem;
+  align-items: flex-end;
+  margin-bottom: 0.4rem;
+}
+
+.price-card__plates span {
+  display: block;
+  width: 0.6rem;
+  height: 100%;
+  background: var(--iron);
+  border-radius: 2px;
+}
+
+.price-card--featured .price-card__plates span {
+  background: var(--brass);
+}
+
+.price-card h3 { font-size: 1.3rem; }
+
+.price-card__price {
+  font-family: var(--font-mono);
+  font-size: 1.9rem;
+  font-weight: 500;
+}
+
+.price-card__price span {
+  font-size: 0.9rem;
+  color: var(--iron);
+  font-weight: 400;
+}
+
+.price-card p:not(.price-card__price) {
+  color: var(--iron);
+  font-size: 0.9rem;
+  flex: 1;
+}
+
+.price-card .btn { align-self: flex-start; }
+
+/* ---------- Join / form ---------- */
+.join {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: var(--s4);
+  align-items: start;
+}
+
+.join__sub {
+  color: var(--iron-light);
+  max-width: 42ch;
+  margin-top: var(--s2);
+}
+
+.join-form {
+  background: var(--graphite-soft);
+  border: 1px solid var(--line-oninert);
+  padding: var(--s3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.join-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s2);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--iron-light);
+}
+
+.field input,
+.field select {
+  border: 1px solid var(--line-oninert);
+  background: var(--graphite);
+  color: var(--chalk);
+  padding: 0.65rem 0.8rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  border-radius: 2px;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--brass);
+}
+
+.field__error {
+  color: #e0876b;
+  font-size: 0.78rem;
+  min-height: 1em;
+}
+
+.join-form__submit {
+  margin-top: 0.4rem;
+}
+
+.join-form__success {
+  color: var(--brass);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  min-height: 1em;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background: var(--graphite);
+  color: var(--iron-light);
+  padding: var(--s4) 0;
+  border-top: 2px solid var(--brass);
+}
+
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.footer__copy {
+  color: var(--iron);
+  font-size: 0.78rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .hero__inner { grid-template-columns: 1fr; }
+  .join { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .join-form__row { grid-template-columns: 1fr; }
+  .hero__actions .btn { width: 100%; text-align: center; }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a href="#top" class="nav__brand">IRON<span>&amp;</span>LEDGER</a>
+      <nav class="nav__links">
+        <a href="#programs">Programs</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#coaches">Coaches</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <a href="#join" class="btn btn--solid nav__cta">Book free session</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="wrap hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow">Small-group · 6 lifters per class</p>
+          <h1 class="hero__title">Train it.<br>Log it.<br>Beat it.</h1>
+          <p class="hero__sub">
+            Every session at Iron &amp; Ledger gets written down — your sets, your load,
+            your pace. No guessing whether you're actually getting stronger. You just
+            check the ledger.
+          </p>
+          <div class="hero__actions">
+            <a href="#join" class="btn btn--solid">Book a free session</a>
+            <a href="#programs" class="btn btn--outline">See programs</a>
+          </div>
+        </div>
+
+        <div class="hero__stats" aria-label="Studio stats">
+          <div class="stat-card">
+            <span class="stat-card__number" data-target="128400" data-suffix="">0</span>
+            <span class="stat-card__label">Total lbs lifted this week</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__number" data-target="412" data-suffix="">0</span>
+            <span class="stat-card__label">PRs logged this year</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__number" data-target="6" data-suffix="">0</span>
+            <span class="stat-card__label">Lifters per class, max</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROGRAMS ===== -->
+    <section class="section" id="programs">
+      <div class="wrap">
+        <p class="eyebrow">The programs</p>
+        <h2 class="section__title">Four ways to show up.</h2>
+
+        <div class="programs-grid">
+          <article class="program-card">
+            <span class="program-card__plate">45</span>
+            <h3>Strength</h3>
+            <p>Barbell fundamentals — squat, press, hinge, pull. Progressive loading, tracked every week.</p>
+          </article>
+          <article class="program-card">
+            <span class="program-card__plate">35</span>
+            <h3>Conditioning</h3>
+            <p>Interval-based work on the bike, rower, and floor. Built to raise your ceiling, not wreck you.</p>
+          </article>
+          <article class="program-card">
+            <span class="program-card__plate">25</span>
+            <h3>Mobility</h3>
+            <p>Joint-by-joint mobility work so your strength training doesn't quietly break you down.</p>
+          </article>
+          <article class="program-card">
+            <span class="program-card__plate">10</span>
+            <h3>Recovery</h3>
+            <p>Guided cooldown, breathwork, and soft-tissue work. Twenty minutes, no ego required.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCHEDULE ===== -->
+    <section class="section section--dark" id="schedule">
+      <div class="wrap">
+        <p class="eyebrow">This week</p>
+        <h2 class="section__title section__title--light">The board.</h2>
+
+        <div class="board" role="table" aria-label="Weekly class schedule">
+          <div class="board__row board__row--head" role="row">
+            <span role="columnheader">Time</span>
+            <span role="columnheader">Mon</span>
+            <span role="columnheader">Tue</span>
+            <span role="columnheader">Wed</span>
+            <span role="columnheader">Thu</span>
+            <span role="columnheader">Fri</span>
+          </div>
+          <div class="board__row" role="row">
+            <span class="board__time" role="cell">6:00 AM</span>
+            <span role="cell">Strength</span>
+            <span role="cell">Conditioning</span>
+            <span role="cell">Strength</span>
+            <span role="cell">Conditioning</span>
+            <span role="cell">Strength</span>
+          </div>
+          <div class="board__row" role="row">
+            <span class="board__time" role="cell">12:00 PM</span>
+            <span role="cell">Mobility</span>
+            <span role="cell">—</span>
+            <span role="cell">Mobility</span>
+            <span role="cell">—</span>
+            <span role="cell">Mobility</span>
+          </div>
+          <div class="board__row" role="row">
+            <span class="board__time" role="cell">5:30 PM</span>
+            <span role="cell">Conditioning</span>
+            <span role="cell">Strength</span>
+            <span role="cell">Conditioning</span>
+            <span role="cell">Strength</span>
+            <span role="cell">Recovery</span>
+          </div>
+          <div class="board__row" role="row">
+            <span class="board__time" role="cell">6:45 PM</span>
+            <span role="cell">Recovery</span>
+            <span role="cell">Recovery</span>
+            <span role="cell">Recovery</span>
+            <span role="cell">Recovery</span>
+            <span role="cell">—</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COACHES ===== -->
+    <section class="section" id="coaches">
+      <div class="wrap">
+        <p class="eyebrow">Who's coaching</p>
+        <h2 class="section__title">Three coaches. No fluff.</h2>
+
+        <div class="coaches-grid">
+          <article class="coach-card">
+            <div class="coach-card__mark" aria-hidden="true">DM</div>
+            <h3>Dana Marsh</h3>
+            <p class="coach-card__role">Strength &amp; Barbell</p>
+            <p>Ten years coaching powerlifting. Will fix your squat depth before your third rep.</p>
+          </article>
+          <article class="coach-card">
+            <div class="coach-card__mark" aria-hidden="true">RC</div>
+            <h3>Reuben Cole</h3>
+            <p class="coach-card__role">Conditioning</p>
+            <p>Former collegiate rower. Builds intervals that are hard but never pointless.</p>
+          </article>
+          <article class="coach-card">
+            <div class="coach-card__mark" aria-hidden="true">PA</div>
+            <h3>Priya Anand</h3>
+            <p class="coach-card__role">Mobility &amp; Recovery</p>
+            <p>Physical therapist by training. Keeps the whole studio moving without pain.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="section section--muted">
+      <div class="wrap">
+        <p class="eyebrow">From the ledger</p>
+        <h2 class="section__title">What gets written down.</h2>
+
+        <div class="quotes-grid">
+          <blockquote class="quote-card">
+            <p>"I finally have proof I'm getting stronger. It's right there in my log, week over week."</p>
+            <cite>— Marcus T., member since 2024</cite>
+          </blockquote>
+          <blockquote class="quote-card">
+            <p>"Six people per class means the coach actually watches your form. That's the whole reason I switched."</p>
+            <cite>— Elena R., member since 2023</cite>
+          </blockquote>
+          <blockquote class="quote-card">
+            <p>"Hit my first real deadlift PR in three years here. It's on the board with my name on it."</p>
+            <cite>— Josh K., member since 2025</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRICING ===== -->
+    <section class="section" id="pricing">
+      <div class="wrap">
+        <p class="eyebrow">Membership</p>
+        <h2 class="section__title">Stack your plates.</h2>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div class="price-card__plates" aria-hidden="true"><span></span></div>
+            <h3>Drop-in</h3>
+            <p class="price-card__price">$28<span>/class</span></p>
+            <p>Try a single session, any program, no commitment.</p>
+            <a href="#join" class="btn btn--outline">Book a class</a>
+          </article>
+          <article class="price-card price-card--featured">
+            <span class="price-card__badge">Most lifters pick this</span>
+            <div class="price-card__plates" aria-hidden="true"><span></span><span></span><span></span></div>
+            <h3>Unlimited</h3>
+            <p class="price-card__price">$189<span>/month</span></p>
+            <p>Every program, every class, every week. Cancel anytime.</p>
+            <a href="#join" class="btn btn--solid">Start free session</a>
+          </article>
+          <article class="price-card">
+            <div class="price-card__plates" aria-hidden="true"><span></span><span></span></div>
+            <h3>2x / week</h3>
+            <p class="price-card__price">$119<span>/month</span></p>
+            <p>Eight sessions a month, your pick of programs.</p>
+            <a href="#join" class="btn btn--outline">Get started</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== JOIN / FORM ===== -->
+    <section class="section section--dark" id="join">
+      <div class="wrap join">
+        <div class="join__copy">
+          <p class="eyebrow">First session's free</p>
+          <h2 class="section__title section__title--light">Get on the board.</h2>
+          <p class="join__sub">Leave your details and a coach will reach out within a day to get you booked into a class.</p>
+        </div>
+
+        <form class="join-form" id="joinForm" novalidate>
+          <div class="join-form__row">
+            <label class="field">
+              <span>Name</span>
+              <input type="text" name="name" id="name" required placeholder="Your name" />
+              <small class="field__error" id="nameError"></small>
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input type="email" name="email" id="email" required placeholder="you@email.com" />
+              <small class="field__error" id="emailError"></small>
+            </label>
+          </div>
+          <label class="field">
+            <span>Which program interests you most?</span>
+            <select name="program" id="program">
+              <option value="strength">Strength</option>
+              <option value="conditioning">Conditioning</option>
+              <option value="mobility">Mobility</option>
+              <option value="recovery">Recovery</option>
+              <option value="not-sure">Not sure yet</option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn--solid join-form__submit">Book my free session</button>
+          <p class="join-form__success" id="formSuccess" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span class="nav__brand nav__brand--small">IRON<span>&amp;</span>LEDGER</span>
+      <p>123 Foundry Row, your city · Open Mon–Sat, 5:30 AM – 8:00 PM</p>
+      <p class="footer__copy">© 2026 Iron &amp; Ledger Studio. All PRs remain the property of the lifter.</p>
+    </div>
+  </footer>
+
+  <script>
+// ---------------------------------------------------------
+// Iron & Ledger — small interactions
+// 1. Animated "odometer" counters for the hero stats
+// 2. Client-side validation for the free-session form
+// ---------------------------------------------------------
+
+(function animateStats() {
+  const counters = document.querySelectorAll('.stat-card__number');
+  if (!counters.length) return;
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function formatNumber(value) {
+    return Math.round(value).toLocaleString('en-US');
+  }
+
+  function runCount(el) {
+    const target = parseInt(el.dataset.target, 10) || 0;
+
+    if (prefersReducedMotion) {
+      el.textContent = formatNumber(target);
+      return;
+    }
+
+    const duration = 1400;
+    const start = performance.now();
+
+    function tick(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      // ease-out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = formatNumber(target * eased);
+      if (progress < 1) {
+        requestAnimationFrame(tick);
+      }
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  // Only animate once each counter scrolls into view.
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          runCount(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.4 }
+  );
+
+  counters.forEach((el) => observer.observe(el));
+})();
+
+(function handleJoinForm() {
+  const form = document.getElementById('joinForm');
+  if (!form) return;
+
+  const nameInput = document.getElementById('name');
+  const emailInput = document.getElementById('email');
+  const nameError = document.getElementById('nameError');
+  const emailError = document.getElementById('emailError');
+  const success = document.getElementById('formSuccess');
+
+  function isValidEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
+  function clearErrors() {
+    nameError.textContent = '';
+    emailError.textContent = '';
+    nameInput.removeAttribute('aria-invalid');
+    emailInput.removeAttribute('aria-invalid');
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    clearErrors();
+    success.textContent = '';
+
+    let valid = true;
+
+    if (!nameInput.value.trim()) {
+      nameError.textContent = 'Tell us your name.';
+      nameInput.setAttribute('aria-invalid', 'true');
+      valid = false;
+    }
+
+    if (!emailInput.value.trim() || !isValidEmail(emailInput.value.trim())) {
+      emailError.textContent = 'Enter a valid email address.';
+      emailInput.setAttribute('aria-invalid', 'true');
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    // No backend wired up yet — this is where you'd POST to your API
+    // or a form service (Formspree, Netlify Forms, your own endpoint, etc).
+    success.textContent = `Thanks, ${nameInput.value.trim()}. A coach will reach out within a day.`;
+    form.reset();
+  });
+})();
+
+  </script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+</html>
